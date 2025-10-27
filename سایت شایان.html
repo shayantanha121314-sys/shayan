@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>آموزش کامپیوتر</title>
+    <style>
+        /* Reset and base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+            direction: rtl;
+        }
+        header {
+            background: #005f73;
+            color: #edf6f9;
+            padding: 20px 40px;
+            text-align: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.3rem;
+            color: #caf0f8;
+        }
+        nav {
+            background: #0a9396;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            padding: 12px 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        nav a {
+            color: #e0fbfc;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            transition: background-color 0.3s ease;
+        }
+        nav a:hover,
+        nav a.active {
+            background: #94d2bd;
+            color: #001219;
+            box-shadow: 0 0 8px #94d2bdbb;
+        }
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px 50px 20px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+        }
+        section {
+            margin-bottom: 40px;
+        }
+        section h2 {
+            color: #005f73;
+            border-bottom: 3px solid #0a9396;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+        p {
+            font-size: 1.12rem;
+            color: #444;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        ul {
+            list-style-type: square;
+            padding-right: 20px;
+            margin-bottom: 20px;
+        }
+        ul li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #222;
+        }
+        footer {
+            background: #005f73;
+            color: #edf6f9;
+            text-align: center;
+            padding: 18px 20px;
+            font-size: 1rem;
+            box-shadow: 0 -3px 8px rgba(0,0,0,0.1);
+        }
+        /* Responsive */
+        @media (max-width: 720px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            nav {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>آموزش کامپیوتر</h1>
+        <p>یادگیری مفاهیم پایه تا پیشرفته کامپیوتر به ساده‌ترین زبان</p>
+    </header>
+    <nav>
+        <a href="#intro" class="active">مقدمه</a>
+        <a href="#hardware">سخت‌افزار</a>
+        <a href="#software">نرم‌افزار</a>
+        <a href="#internet">اینترنت</a>
+        <a href="#tips">نکات مفید</a>
+    </nav>
+    <main>
+        <section id="intro">
+            <h2>مقدمه</h2>
+            <p>امروزه کامپیوترها بخش مهمی از زندگی ما شده‌اند و یادگیری نحوه کار با آن‌ها و درک مفاهیم پایه کامپیوتری برای هر فرد ضروری است.</p>
+            <p>در این سایت، قصد داریم به زبان ساده و کاربردی شما را با مفاهیم کامپیوتر از صفر تا صد آشنا کنیم، طوری که بتوانید با اطمینان این دستگاه پیچیده را مدیریت کنید.</p>
+        </section>
+        <section id="hardware">
+            <h2>سخت‌افزار (Hardware)</h2>
+            <p>سخت‌افزار به اجزای فیزیکی و قابل لمس کامپیوتر گفته می‌شود که شامل موارد زیر است:</p>
+            <ul>
+                <li>پردازنده (CPU): مغز کامپیوتر که عملیات پردازش داده را انجام می‌دهد.</li>
+                <li>حافظه رم (RAM): حافظه موقت برای ذخیره داده‌های جاری برنامه‌ها.</li>
+                <li>هارددیسک (Hard Disk): محلی برای ذخیره دائمی اطلاعات.</li>
+                <li>کارت گرافیک (GPU): مسئول پردازش و نمایش تصاویر.</li>
+                <li>مانیتور، کیبورد و موس: دستگاه‌های ورودی و خروجی.</li>
+            </ul>
+            <p>درک این بخش‌ها به شما کمک می‌کند هنگام خرید و نگهداری سیستم‌های خود تصمیمات بهتری بگیرید.</p>
+        </section>
+        <section id="software">
+            <h2>نرم‌افزار (Software)</h2>
+            <p>نرم‌افزارها برنامه‌هایی هستند که روی سخت‌افزار اجرا می‌شوند تا کارهای مختلفی را انجام دهند. به دو دسته اصلی تقسیم می‌شوند:</p>
+            <ul>
+                <li>سیستم‌عامل (Operating System): مانند ویندوز، مک‌او‌اس و لینوکس که رابط بین کاربر و سخت‌افزار است.</li>
+                <li>برنامه‌های کاربردی (Applications): مانند مرورگرهای وب، نرم‌افزارهای ویرایش متن، بازی‌ها و غیره.</li>
+            </ul>
+            <p>یادگیری نحوه نصب، بروزرسانی و مدیریت نرم‌افزارها برای استفاده بهتر از کامپیوتر حیاتی است.</p>
+        </section>
+        <section id="internet">
+            <h2>اینترنت و شبکه</h2>
+            <p>اینترنت جهان وسیعی از اطلاعات و ارتباطات است که کامپیوتر شما را به میلیون‌ها دستگاه دیگر متصل می‌کند.</p>
+            <ul>
+                <li>مرورگرها: مانند کروم، فایرفاکس، اج که برای دسترسی به سایت‌ها استفاده می‌شوند.</li>
+                <li>ایمیل و پیام‌رسان‌ها: ابزارهای ارتباطی آنلاین.</li>
+                <li>نکات امنیتی: مانند استفاده از رمزهای قوی، عدم کلیک روی لینک‌های مشکوک و بروز نگه داشتن سیستم.</li>
+            </ul>
+            <p>درک اصول اینترنت و امنیت آنلاین کمک می‌کند تجربه بهتری داشته باشید و از خطرات سایبری جلوگیری کنید.</p>
+        </section>
+        <section id="tips">
+            <h2>نکات مفید و ترفندها</h2>
+            <p>چند نکته که به شما کمک می‌کند سریع‌تر و بهتر با کامپیوتر کار کنید:</p>
+            <ul>
+                <li>از کلیدهای میانبر کیبورد استفاده کنید (مثلا Ctrl+C برای کپی).</li>
+                <li>مرتب سیستم‌تان را بروز کنید تا باگ‌ها و مشکلات امنیتی رفع شوند.</li>
+                <li>از نرم‌افزارهای آنتی‌ویروس استفاده کنید و اسکن‌های دوره‌ای انجام دهید.</li>
+                <li>فایل‌ها و پوشه‌ها را منظم کنید تا در یافتن آن‌ها راحت‌تر باشید.</li>
+                <li>از فضای ابری برای بک‌آپ گرفتن اطلاعات مهم بهره ببرید.</li>
+            </ul>
+            <p>هرچه بیشتر تجربه کنید یادگیری سریع‌تر اتفاق می‌افتد، پس نترسید و شروع کنید!</p>
+        </section>
+    </main>
+    <footer>
+        &copy; 2024 آموزش کامپیوتر | طراحی شده برای یادگیری ساده و کاربردی
+    </footer>
+    <script>
+        // Navigation active link highlight on scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
