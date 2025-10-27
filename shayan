@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه آنلاین - شبیه دیجی‌کالا</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Vazir', sans-serif;
+            padding-bottom: 200px; /* Space for fixed cart */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white py-4">
+        <div class="container mx-auto flex items-center justify-between px-4">
+            <h1 class="text-2xl font-bold">فروشگاه آنلاین</h1>
+            <div class="flex items-center space-x-4">
+                <input type="text" id="searchInput" placeholder="جستجوی محصولات..." class="p-2 rounded-lg text-black">
+                <button onclick="searchProducts()" class="bg-blue-800 px-4 py-2 rounded-lg hover:bg-blue-900">جستجو</button>
+                <button onclick="showDashboard()" class="bg-blue-800 px-4 py-2 rounded-lg hover:bg-blue-900">داشبورد</button>
+                <div class="relative">
+                    <span class="bg-green-600 text-white px-2 py-1 rounded-full text-sm" id="cartCount">0</span>
+                    <span class="text-sm">سبد خرید</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="bg-blue-800 text-white py-2">
+        <div class="container mx-auto flex justify-center space-x-8">
+            <a href="#home" class="hover:text-gray-300" onclick="showHome()">خانه</a>
+            <a href="#categories" class="hover:text-gray-300">دسته‌بندی‌ها</a>
+            <a href="#contact" class="hover:text-gray-300">تماس با ما</a>
+            <a href="#lottery" class="hover:text-gray-300">قرعه‌کشی</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto py-8">
+        <!-- Home View (Products List) -->
+        <div id="homeView">
+            <!-- Categories Section -->
+            <section id="categories" class="mb-12">
+                <h2 class="text-2xl font-bold text-center mb-4">دسته‌بندی محصولات</h2>
+                <div class="flex justify-center space-x-4 mb-6">
+                    <button onclick="filterProducts('all')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">همه</button>
+                    <button onclick="filterProducts('electronics')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">الکترونیک</button>
+                    <button onclick="filterProducts('clothing')" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">پوشاک</button>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-md product" data-category="electronics">
+                    <img src="https://via.placeholder.com/150" alt="گوشی موبایل" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">گوشی موبایل</h3>
+                    <p class="text-gray-600 mb-2">۱,۵۰۰,۰۰۰ تومان</p>
+                    <button onclick="showProduct(1)" class="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">مشاهده جزئیات</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md product" data-category="clothing">
+                    <img src="https://via.placeholder.com/150" alt="تی‌شرت مردانه" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">تی‌شرت مردانه</h3>
+                    <p class="text-gray-600 mb-2">۱۵۰,۰۰۰ تومان</p>
+                    <button onclick="showProduct(2)" class="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">مشاهده جزئیات</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md product" data-category="electronics">
+                    <img src="https://via.placeholder.com/150" alt="لپ‌تاپ" class="w-full h-48 object-cover rounded-lg mb-4">
+                    <h3 class="text-xl font-semibold mb-2">لپ‌تاپ</h3>
+                    <p class="text-gray-600 mb-2">۴,۲۰۰,۰۰۰ تومان</p>
+                    <button onclick="showProduct(3)" class="inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">مشاهده جزئیات</button>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="mb-12">
+                <h2 class="text-2xl font-bold text-center mb-4">تماس با ما</h2>
+                <form id="contactForm" class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4">
+                        <label for="contactName" class="block text-gray-700">نام</label>
+                        <input type="text" id="contactName" class="w-full p-2 border rounded-lg" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="contactEmail" class="block text-gray-700">ایمیل</label>
+                        <input type="email" id="contactEmail" class="w-full p-2 border rounded-lg" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="contactMessage" class="block text-gray-700">پیام</label>
+                        <textarea id="contactMessage" class="w-full p-2 border rounded-lg" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">ارسال پیام</button>
+                </form>
+            </section>
+
+            <!-- Lottery Section -->
+            <section id="lottery" class="mb-12">
+                <h2 class="text-2xl font-bold text-center mb-4">قرعه‌کشی ویژه</h2>
+                <p class="text-center text-gray-700 mb-6">با ثبت‌نام در قرعه‌کشی، شانس برنده شدن جوایز نفیس را داشته باشید!</p>
+                <form id="lotteryForm" class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-md">
+                    <div class="mb-4">
+                        <label for="lotteryName" class="block text-gray-700">نام</label>
+                        <input type="text" id="lotteryName" class="w-full p-2 border rounded-lg" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="lotteryPhone" class="block text-gray-700">شماره تماس</label>
+                        <input type="tel" id="lotteryPhone" class="w-full p-2 border rounded-lg" required>
+                    </div>
+                    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">ثبت‌نام در قرعه‌کشی</button>
+                </form>
+                <div class="text-center mt-4">
+                    <button onclick="drawLottery()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">اعلام برنده</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Product Detail View -->
+        <div id="productView" class="hidden">
+            <section class="bg-white p-6 rounded-lg shadow-md">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <img id="productImage" src="https://via.placeholder.com/300" alt="محصول" class="w-full md:w-1/2 h-64 object-cover rounded-lg">
+                    <div class="md:w-1/2">
+                        <h2 id="productTitle" class="text-2xl font-bold mb-4"></h2>
+                        <p id="productPrice" class="text-lg text-gray-700 mb-4"></p>
+                        <p id="productDescription" class="text-gray-600 mb-6"></p>
+                        <button onclick="addToCart()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">افزودن به سبد خرید</button>
+                        <button onclick="showHome()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 mr-4">بازگشت به فروشگاه</button>
+                    </div>
+                </div>
+                <!-- Comments Section -->
+                <div class="mt-8">
+                    <h3 class="text-xl font-semibold mb-4">نظرات کاربران</h3>
+                    <form id="commentForm" class="mb-6">
+                        <div class="mb-4">
+                            <label for="commentName" class="block text-gray-700">نام</label>
+                            <input type="text" id="commentName" class="w-full p-2 border rounded-lg" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="commentText" class="block text-gray-700">نظر</label>
+                            <textarea id="commentText" class="w-full p-2 border rounded-lg" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">ارسال نظر</button>
+                    </form>
+                    <div id="commentsList"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboardView" class="hidden">
+            <section class="bg-white p-6 rounded-lg shadow-md">
+                <h2 class="text-2xl font-bold mb-4">داشبورد کاربر</h2>
+                <!-- Cart Section -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">سبد خرید</h3>
+                    <div id="dashboardCart" class="space-y-4"></div>
+                    <p id="cartTotal" class="text-lg font-semibold mt-4"></p>
+                </div>
+                <!-- Comments Section -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-4">نظرات ارسالی</h3>
+                    <div id="dashboardComments"></div>
+                </div>
+                <!-- Lottery Section -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">وضعیت قرعه‌کشی</h3>
+                    <div id="dashboardLottery"></div>
+                </div>
+                <button onclick="showHome()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 mt-4">بازگشت به فروشگاه</button>
+            </section>
+        </div>
+    </main>
+
+    <!-- Cart Section (Fixed at Bottom) -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white p-4 shadow-md border-t">
+        <h3 class="text-lg font-semibold mb-2">سبد خرید</h3>
+        <div id="cartItems" class="space-y-2 max-h-32 overflow-y-auto"></div>
+        <p id="cartTotalBottom" class="text-lg font-semibold mt-2"></p>
+        <button onclick="clearCart()" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 mt-2">حذف همه</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-blue-800 text-white text-center py-4 mt-8">
+        <p>© ۱۴۰۴ فروشگاه آنلاین. تمامی حقوق محفوظ است.</p>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                title: 'گوشی موبایل',
+                price: 1500000,
+                priceDisplay: '۱,۵۰۰,۰۰۰ تومان',
+                description: 'گوشی هوشمند با صفحه نمایش ۶.۵ اینچی AMOLED، پردازنده قدرتمند، ۱۲۸ گیگابایت حافظه داخلی و دوربین ۴۸ مگاپیکسلی. مناسب برای استفاده روزمره و گیمینگ.',
+                image: 'https://via.placeholder.com/300'
+            },
+            {
+                id: 2,
+                title: 'تی‌شرت مردانه',
+                price: 150000,
+                priceDisplay: '۱۵۰,۰۰۰ تومان',
+                description: 'تی‌شرت مردانه با جنس پنبه خالص، طراحی ساده و شیک، مناسب برای استفاده روزمره و رسمی. در سایزهای مختلف موجود است.',
+                image: 'https://via.placeholder.com/300'
+            },
+            {
+                id: 3,
+                title: 'لپ‌تاپ',
+                price: 4200000,
+                priceDisplay: '۴,۲۰۰,۰۰۰ تومان',
+                description: 'لپ‌تاپ با پردازنده Intel Core i7، ۱۶ گیگابایت رم، ۵۱۲ گیگابایت حافظه SSD و صفحه نمایش ۱۵.۶ اینچی. مناسب برای کارهای حرفه‌ای و گیمینگ.',
+                image: 'https://via.placeholder.com/300'
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentProductId = null;
+
+        function showHome() {
+            document.getElementById('homeView').classList.remove('hidden');
+            document.getElementById('productView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.add('hidden');
+            currentProductId = null;
+        }
+
+        function showProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                document.getElementById('productTitle').textContent = product.title;
+                document.getElementById('productPrice').textContent = product.priceDisplay;
+                document.getElementById('productDescription').textContent = product.description;
+                document.getElementById('productImage').src = product.image;
+                document.getElementById('homeView').classList.add('hidden');
+                document.getElementById('productView').classList.remove('hidden');
+                document.getElementById('dashboardView').classList.add('hidden');
+                currentProductId = id;
+                loadComments();
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById('homeView').classList.add('hidden');
+            document.getElementById('productView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('hidden');
+            loadDashboard();
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const products = document.querySelectorAll('.product');
+            products.forEach(product => {
+                const title = product.querySelector('h3').textContent.toLowerCase();
+                product.style.display = title.includes(searchTerm) ? 'block' : 'none';
+            });
+        }
+
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product');
+            products.forEach(product => {
+                const productCategory = product.getAttribute('data-category');
+                product.style.display = (category === 'all' || productCategory === category) ? 'block' : 'none';
+            });
+        }
+
+        function addToCart() {
+            if (!currentProductId) return;
+            const product = products.find(p => p.id === currentProductId);
+            const cartItem = cart.find(item => item.id === currentProductId);
+            if (cartItem) {
+                cartItem.quantity++;
+            } else {
+                cart.push({ id: currentProductId, title: product.title, price: product.price, priceDisplay: product.priceDisplay, quantity: 1 });
+            }
+            updateCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCart();
+        }
+
+        function updateCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+            const cartItems = document.getElementById('cartItems');
+            const cartTotalBottom = document.getElementById('cartTotalBottom');
+            const cartCount = document.getElementById('cartCount');
+            cartItems.innerHTML = '';
+            let total = 0;
+            let totalQuantity = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                totalQuantity += item.quantity;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between items-center';
+                itemDiv.innerHTML = `
+                    <span>${item.title} (${item.quantity} عدد)</span>
+                    <span>${item.priceDisplay}</span>
+                    <button onclick="removeFromCart(${item.id})" class="text-red-600 hover:text-red-800">حذف</button>
+                `;
+                cartItems.appendChild(itemDiv);
+            });
+            cartTotalBottom.textContent = `مجموع: ${total.toLocaleString('fa-IR')} تومان`;
+            cartCount.textContent = totalQuantity;
+            localStorage.setItem('cartCount', totalQuantity);
+            loadDashboard();
+        }
+
+        function loadComments() {
+            const comments = JSON.parse(localStorage.getItem(`comments_${currentProductId}`)) || [];
+            const commentsList = document.getElementById('commentsList');
+            commentsList.innerHTML = '';
+            comments.forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'border-t pt-4 mt-4';
+                commentDiv.innerHTML = `<p class="font-semibold">${comment.name}</p><p class="text-gray-600">${comment.text}</p>`;
+                commentsList.appendChild(commentDiv);
+            });
+        }
+
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (!currentProductId) return;
+            const name = document.getElementById('commentName').value;
+            const text = document.getElementById('commentText').value;
+            const comments = JSON.parse(localStorage.getItem(`comments_${currentProductId}`)) || [];
+            comments.push({ name, text });
+            localStorage.setItem(`comments_${currentProductId}`, JSON.stringify(comments));
+            document.getElementById('commentForm').reset();
+            loadComments();
+            loadDashboard();
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            const contacts = JSON.parse(localStorage.getItem('contacts')) || [];
+            contacts.push({ name, email, message });
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            alert('پیام شما با موفقیت ارسال شد!');
+            document.getElementById('contactForm').reset();
+        });
+
+        document.getElementById('lotteryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('lotteryName').value;
+            const phone = document.getElementById('lotteryPhone').value;
+            const participants = JSON.parse(localStorage.getItem('lotteryParticipants')) || [];
+            participants.push({ name, phone });
+            localStorage.setItem('lotteryParticipants', JSON.stringify(participants));
+            alert('شما با موفقیت در قرعه‌کشی ثبت‌نام کردید!');
+            document.getElementById('lotteryForm').reset();
+            loadDashboard();
+        });
+
+        function drawLottery() {
+            const participants = JSON.parse(localStorage.getItem('lotteryParticipants')) || [];
+            if (participants.length === 0) {
+                alert('هیچ شرکت‌کننده‌ای ثبت‌نام نکرده است!');
+                return;
+            }
+            const winner = participants[Math.floor(Math.random() * participants.length)];
+            alert(`برنده قرعه‌کشی: ${winner.name} با شماره ${winner.phone}`);
+        }
+
+        function loadDashboard() {
+            // Cart
+            const dashboardCart = document.getElementById('dashboardCart');
+            const cartTotal = document.getElementById('cartTotal');
+            dashboardCart.innerHTML = '';
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex justify-between items-center';
+                itemDiv.innerHTML = `
+                    <span>${item.title} (${item.quantity} عدد)</span>
+                    <span>${item.priceDisplay}</span>
+                    <button onclick="removeFromCart(${item.id})" class="text-red-600 hover:text-red-800">حذف</button>
+                `;
+                dashboardCart.appendChild(itemDiv);
+            });
+            cartTotal.textContent = `مجموع: ${total.toLocaleString('fa-IR')} تومان`;
+
+            // Comments
+            const dashboardComments = document.getElementById('dashboardComments');
+            dashboardComments.innerHTML = '';
+            products.forEach(product => {
+                const comments = JSON.parse(localStorage.getItem(`comments_${product.id}`)) || [];
+                comments.forEach(comment => {
+                    const commentDiv = document.createElement('div');
+                    commentDiv.className = 'border-t pt-4 mt-4';
+                    commentDiv.innerHTML = `<p class="font-semibold">${comment.name} (برای ${product.title})</p><p class="text-gray-600">${comment.text}</p>`;
+                    dashboardComments.appendChild(commentDiv);
+                });
+            });
+
+            // Lottery
+            const dashboardLottery = document.getElementById('dashboardLottery');
+            const participants = JSON.parse(localStorage.getItem('lotteryParticipants')) || [];
+            dashboardLottery.innerHTML = participants.length > 0
+                ? `<p>شما با نام "${participants[participants.length - 1].name}" و شماره "${participants[participants.length - 1].phone}" در قرعه‌کشی ثبت‌نام کرده‌اید.</p>`
+                : `<p>شما هنوز در قرعه‌کشی ثبت‌نام نکرده‌اید.</p>`;
+        }
+
+        // Initialize
+        window.onload = function() {
+            cart = JSON.parse(localStorage.getItem('cart')) || [];
+            updateCart();
+        };
+    </script>
+</body>
+</html>
